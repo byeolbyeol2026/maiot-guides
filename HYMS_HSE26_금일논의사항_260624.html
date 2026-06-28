@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYMS HSE26 · 금일 논의 사항 · 2026.06.24</title>
+<style>
+  :root{
+    --accent:#000000; --ink:#000000; --sec:#555555; --ter:#7a7a7a;
+    --line:#e6e6e6; --hair:#e6e6e6; --hair-soft:#f1f1f1; --soft:#f7f7f5; --bg:#ffffff;
+    --red:#c0392b; --yellow:#92620a; --green:#1a7f37; --blue:#0066cc;
+    --red-bg:#fce8e6; --yellow-bg:#fef3cd; --green-bg:#e6f4ea; --blue-bg:#e8f0fe;
+    --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.72;font-size:16px;-webkit-font-smoothing:antialiased;letter-spacing:-.014em;overflow-x:hidden}
+  p,li,td,th{overflow-wrap:break-word;word-break:keep-all}
+  .eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--ter);margin:0 0 12px}
+  .layout{display:grid;grid-template-columns:210px 1fr;max-width:1100px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:36px 16px;border-right:1px solid var(--hair);background:var(--bg)}
+  aside .brand{font-size:15px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  aside .brand .dot{width:11px;height:11px;border-radius:3px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
+  aside .sub{color:var(--ter);font-size:11.5px;margin:0 0 24px 19px}
+  nav a{display:block;color:#424245;text-decoration:none;padding:5px 10px;border-radius:7px;font-size:12.5px;font-weight:400;transition:.15s;letter-spacing:-.01em}
+  nav a:hover{background:var(--soft);color:var(--ink)}
+  nav a.active{background:var(--soft);color:var(--ink);font-weight:500}
+  nav a.head{margin-top:16px;font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--ter);text-transform:uppercase;letter-spacing:.12em;padding-left:10px;pointer-events:none}
+  nav a .n{display:inline-block;width:18px;color:var(--ter);font-weight:500}
+  main{padding:72px 64px 140px;min-width:0;max-width:860px;overflow-x:hidden}
+  .hero{margin-bottom:60px}
+  .hero h1{font-size:42px;font-weight:560;letter-spacing:-1.5px;margin:0 0 14px;line-height:1.1}
+  .hero p{color:var(--sec);font-size:17px;margin:0;line-height:1.55}
+  .meta-cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .meta-cards .mc{background:var(--soft);border-radius:12px;padding:10px 16px;font-size:13px}
+  .meta-cards .mc b{display:block;font-family:var(--mono);color:var(--ter);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+  .meta-cards .mc code{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+  section{margin-bottom:80px;scroll-margin-top:24px}
+  section>h2{font-size:30px;font-weight:560;letter-spacing:-1px;margin:0 0 8px;line-height:1.12}
+  section>.lead{color:var(--sec);font-size:16px;margin:0 0 28px;line-height:1.55}
+  h3{font-size:18px;font-weight:650;margin:36px 0 12px;letter-spacing:-.3px}
+  h4{font-size:14px;font-weight:650;margin:22px 0 8px;letter-spacing:-.1px;color:var(--ink)}
+  p{margin:10px 0}
+  ul,ol{padding-left:20px} li{margin:6px 0;font-size:14.5px}
+  code:not(pre code){background:var(--soft);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+  .box{border-radius:14px;padding:15px 18px;margin:16px 0;font-size:14.5px;line-height:1.6;background:var(--soft)}
+  .box.warn{background:var(--yellow-bg)}
+  .box.ok{background:var(--green-bg)}
+  .box.info{background:var(--blue-bg)}
+  .box.danger{background:var(--red-bg)}
+  .box b{font-weight:650}
+
+  /* issue card */
+  .issue-list{display:flex;flex-direction:column;gap:16px;margin:20px 0}
+  .issue-card{border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+  .issue-header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--hair-soft)}
+  .issue-area{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ter);white-space:nowrap}
+  .issue-title{font-size:15px;font-weight:650;letter-spacing:-.2px;flex:1}
+  .issue-owner{font-size:12px;color:var(--ter);white-space:nowrap}
+  .issue-body{padding:16px 18px}
+  .issue-body p{font-size:14px;color:var(--sec);margin:0 0 10px}
+  .verdict{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;margin-top:10px;font-size:13.5px;line-height:1.55}
+  .verdict.real{background:var(--red-bg)}
+  .verdict.partial{background:var(--yellow-bg)}
+  .verdict.ok{background:var(--green-bg)}
+  .verdict-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;white-space:nowrap;padding-top:2px}
+  .verdict.real .verdict-label{color:var(--red)}
+  .verdict.partial .verdict-label{color:var(--yellow)}
+  .verdict.ok .verdict-label{color:var(--green)}
+  .verdict-text{color:var(--ink)}
+
+  /* action items */
+  .action-table{width:100%;border-collapse:collapse;margin:16px 0}
+  .action-table th{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ter);padding:8px 14px;border-bottom:1px solid var(--hair);text-align:left}
+  .action-table td{padding:10px 14px;border-bottom:1px solid var(--hair-soft);font-size:14px;vertical-align:top}
+  .action-table tr:last-child td{border-bottom:none}
+  .priority{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap}
+  .p-high{background:var(--red-bg);color:var(--red)}
+  .p-mid{background:var(--yellow-bg);color:var(--yellow)}
+  .p-low{background:var(--green-bg);color:var(--green)}
+  .status{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap}
+  .s-block{background:#f1f0ff;color:#5a4fcf}
+  .s-todo{background:var(--soft);color:var(--ter)}
+  .s-wip{background:var(--blue-bg);color:var(--blue)}
+
+  /* beam condition */
+  .beam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .beam-case{border:1px solid var(--hair);border-radius:12px;padding:16px}
+  .beam-case .bc-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ter);margin-bottom:8px}
+  .beam-case .bc-title{font-size:14px;font-weight:650;margin-bottom:10px}
+  .beam-case ul{margin:0;padding-left:16px}
+  .beam-case li{font-size:13px;color:var(--sec);margin:5px 0}
+  .chip{font-family:var(--mono);font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px;margin-left:4px}
+  .chip-blink{background:#fff0e0;color:#c06000}
+  .chip-off{background:var(--green-bg);color:var(--green)}
+  .chip-later{background:var(--soft);color:var(--ter)}
+  .chip-issue{background:var(--red-bg);color:var(--red)}
+
+  *{scrollbar-width:thin;scrollbar-color:#d2d2d7 transparent}
+  ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#d2d2d7;border-radius:9999px;border:2px solid transparent;background-clip:content-box}
+
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{display:none}
+    main{padding:32px 18px 80px}
+    .hero h1{font-size:28px;letter-spacing:-0.8px}
+    .hero p{font-size:15px}
+    section>h2{font-size:22px}
+
+    /* 가이드빔 */
+    .beam-grid{grid-template-columns:1fr}
+
+    /* 이슈 카드 헤더 — 세로로 쌓기 */
+    .issue-header{flex-wrap:wrap;gap:6px;padding:12px 14px}
+    .issue-area{order:1}
+    .issue-title{order:2;width:100%;font-size:14px}
+    .issue-owner{order:3;margin-left:0}
+
+    /* verdict — 라벨을 위에, 텍스트를 아래로 */
+    .verdict{flex-direction:column;gap:6px;padding:10px 12px}
+    .verdict-label{font-size:11px;white-space:normal}
+    .verdict-text{font-size:13px}
+
+    /* 이슈 바디 */
+    .issue-body{padding:12px 14px}
+    .issue-body p{font-size:13.5px}
+
+    /* 액션 테이블 — 가로 스크롤 */
+    .action-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px -18px;padding:0 18px}
+    .action-table{min-width:540px}
+    .action-table td,.action-table th{padding:8px 10px;font-size:12.5px}
+
+    /* chip/tag 줄바꿈 허용 */
+    .chip{white-space:normal}
+    .beam-case li{font-size:12.5px}
+
+    /* box */
+    .box{font-size:13.5px;padding:13px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><span class="dot"></span> HSE26</div>
+    <div class="sub">금일 논의 · 2026.06.24</div>
+    <nav>
+      <a class="head">논의</a>
+      <a href="#beam"><span class="n">01</span> 가이드빔 점멸 조건</a>
+      <a class="head">이슈</a>
+      <a href="#issues"><span class="n">02</span> 문제 사항 분석</a>
+      <a class="head">실행</a>
+      <a href="#actions"><span class="n">03</span> 액션 아이템</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">HYMS HSE26 · 현장 논의 · 2026.06.24</p>
+      <h1>금일 논의 사항 정리</h1>
+      <p>가이드빔 점멸 조건 확정, 릴레이·AI 모델·모니터링 서버 문제 사항 검토 및 액션 아이템 정리.</p>
+      <div class="meta-cards">
+        <div class="mc"><b>작성</b><code>김별 연구원</code></div>
+        <div class="mc"><b>일자</b><code>2026.06.24</code></div>
+        <div class="mc"><b>현장 투입</b><code>2026.06.29</code></div>
+        <div class="mc"><b>이슈 수</b><code>6건</code></div>
+      </div>
+    </div>
+
+    <!-- 01 가이드빔 -->
+    <section id="beam">
+      <p class="eyebrow">01</p>
+      <h2>가이드빔 점멸 조건</h2>
+      <p class="lead">크레인 정지/이동 상태에 따라 가이드빔 동작이 달라진다. 현재 확정된 조건과 추후 추가 예정 조건을 구분 정리.</p>
+
+      <div class="beam-grid">
+        <div class="beam-case">
+          <div class="bc-label">State A</div>
+          <div class="bc-title">크레인 정지 중</div>
+          <ul>
+            <li>PPE 미착용 감지 → 가이드빔 <span class="chip chip-blink">점멸</span></li>
+            <li>PPE 착용 감지 → 3초 후 OFF 신호 전송 <span class="chip chip-off">OFF</span></li>
+            <li>충돌감지(영역 침입) <span class="chip chip-later">모니터링 서버 추가</span></li>
+            <li>쓰러짐 <span class="chip chip-later">모니터링 서버 추가</span></li>
+            <li>화재 <span class="chip chip-later">모니터링 서버 추가</span></li>
+          </ul>
+        </div>
+        <div class="beam-case">
+          <div class="bc-label">State B</div>
+          <div class="bc-title">크레인 이동 중</div>
+          <ul>
+            <li>OpenCV 프레임 비교로 이동 여부 판별 <span class="chip chip-issue">구현 필요</span></li>
+            <li>충돌감지(영역 침입) <span class="chip chip-later">모니터링 서버 추가</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box warn">
+        <b>가이드빔 OFF 문제</b> — 릴레이 공식 문서 기준 <code>OFF(1)</code> = 기본 켜짐, <code>ON(0)</code> = 점멸. SW로 완전 소등 불가. → 블루투스/로컬 API 지원 스마트 플러그 도입 검토 중.
+      </div>
+      <div class="box info">
+        <b>충돌감지 영역 문제</b> — 현재 카메라 전체 화면 대상으로 감지 시 오탐 다수 발생. → CCTV 설치 후 현장 투입하여 로컬 MOS로 Zone 직접 설정 예정 <b>(6/29)</b>.
+      </div>
+    </section>
+
+    <!-- 02 문제 분석 -->
+    <section id="issues">
+      <p class="eyebrow">02</p>
+      <h2>문제 사항 분석</h2>
+      <p class="lead">제기된 6건의 문제가 실제 이슈인지 원인과 함께 검토. 진짜 문제인 경우 해결 방향까지 명시.</p>
+
+      <div class="issue-list">
+
+        <!-- 1 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">릴레이</span>
+            <span class="issue-title">가이드빔 OFF 신호 없음</span>
+            <span class="issue-owner">전체</span>
+          </div>
+          <div class="issue-body">
+            <p>릴레이 공식 문서에 OFF 명령이 존재하지 않음. <code>OFF(1)</code>은 기본 켜짐 상태이고, <code>ON(0)</code>은 점멸. 즉 소프트웨어 명령만으로 가이드빔을 완전히 끌 수 없음.</p>
+            <div class="verdict real">
+              <span class="verdict-label">진짜 문제</span>
+              <span class="verdict-text">하드웨어 프로토콜 자체의 제약. SW 패치로 해결 불가. 전원 차단이 유일한 소등 방법이므로, <b>로컬 제어 가능한 스마트 플러그</b> 도입이 필수. 인터넷 없는 현장이므로 클라우드 의존 제품은 불가 → Shelly(로컬 HTTP API) 또는 TP-Link Tapo(로컬 모드) 등 검토 권장.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">현장</span>
+            <span class="issue-title">CCTV 영역(Zone) 설정 미완</span>
+            <span class="issue-owner">김별 · 6/29</span>
+          </div>
+          <div class="issue-body">
+            <p>현재 영역 미설정 상태에서 AI 감지 실행 시, 카메라 전체 화면의 모든 객체에 반응해 가이드빔이 오탐으로 점멸됨. 영역 지정 없이는 실사용 불가.</p>
+            <div class="verdict real">
+              <span class="verdict-label">진짜 문제</span>
+              <span class="verdict-text">Zone 없이 운영하면 오탐률 극단적으로 높음. 원격 설정 불가, 현장 투입 필수. <b>6월 29일 직접 현장 방문 → 로컬 MOS 연결 → Zone 설정</b> 진행 예정. 이 작업 완료 전까지 충돌감지 기능은 실운영 불가.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">AI 모델</span>
+            <span class="issue-title">크레인 이동 감지 방법 미확정</span>
+            <span class="issue-owner">김별</span>
+          </div>
+          <div class="issue-body">
+            <p>크레인이 이동 중인지 정지 중인지 판별하는 로직이 없음. OpenCV 프레임 차이로 감지 후 모델 학습이 필요하다고 논의됨.</p>
+            <div class="verdict partial">
+              <span class="verdict-label">부분 문제</span>
+              <span class="verdict-text">OpenCV 프레임 차이(Frame Differencing)로 이동 감지는 가능하고, 별도 ML 학습 없이 <b>임계값(threshold) 기반</b>으로 구현 가능. 단, 공장 진동·조명 변화로 오탐 가능성 있어 임계값 캘리브레이션이 필요. "학습시켜야 한다"보다는 <b>파라미터 튜닝</b>이 더 정확한 표현. 공수는 학습 대비 훨씬 작음.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">AI 모델</span>
+            <span class="issue-title">5개 항목 중 4개 테스트 미완</span>
+            <span class="issue-owner">김별 / 최지한</span>
+          </div>
+          <div class="issue-body">
+            <p>착수회의 기준 구현 대상 6개 항목 중 안전모만 테스트 완료. 나머지 5개(안전조끼·위험구역·사다리/스텝·화재·쓰러짐)는 추후 테스트 필요.</p>
+            <div class="verdict real">
+              <span class="verdict-label">진짜 문제</span>
+              <span class="verdict-text">테스트 미완 항목이 다수로, KPI 95% 정확도 달성 여부를 현재 확인할 수 없음. 단, 구현 방향 자체는 착수회의 발표자료 기준으로 맞음. 아래 6개 항목이 최종 구현 범위:<br>①안전모 ②안전조끼 ③위험구역 접근 ④승강용구(사다리·3단스텝) ⑤화재 ⑥쓰러짐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">모니터링 서버</span>
+            <span class="issue-title">실시간 알람 작동 원인 불명</span>
+            <span class="issue-owner">전체</span>
+          </div>
+          <div class="issue-body">
+            <p>알람이 제대로 작동하는지 여부가 불분명. 정상 동작 확인 전 원인 판별 필요.</p>
+            <div class="verdict real">
+              <span class="verdict-label">진짜 문제</span>
+              <span class="verdict-text">원인이 특정되지 않은 상태는 실제 이슈. 점검 체크리스트: ① 엣지 서버 → 통합 서버 이벤트 전송 여부 ② Telegram Bot 토큰·채팅ID 설정 ③ 네트워크 지연 측정 (2초 SLA 초과 여부) ④ 알람 중복 억제 로직이 과하게 걸리지 않는지. 항목별로 로그 찍어 격리해야 함.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="issue-card">
+          <div class="issue-header">
+            <span class="issue-area">모니터링 서버</span>
+            <span class="issue-title">헬스체크 미구현 (릴레이·엣지·AP)</span>
+            <span class="issue-owner">김수빈 / 김별</span>
+          </div>
+          <div class="issue-body">
+            <p>릴레이 헬스체크, 엣지 서버 생존 확인, AP 생존 확인 기능이 아직 없음. 장애 발생 시 탐지가 불가능한 상태.</p>
+            <div class="verdict real">
+              <span class="verdict-label">진짜 문제</span>
+              <span class="verdict-text">24시간 무중단 99% 가동률 KPI를 맞추려면 헬스체크는 필수. 구현 방향: <b>릴레이</b> — ping/소켓 응답 주기 체크, <b>엣지 서버</b> — heartbeat API 또는 ICMP ping, <b>AP</b> — SNMP 또는 단순 ping. 이상 감지 시 대시보드 상태 아이콘 변경 + 알림 발송.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 액션 아이템 -->
+    <section id="actions">
+      <p class="eyebrow">03</p>
+      <h2>액션 아이템</h2>
+      <p class="lead">문제 분석 결과를 바탕으로 담당자·기한·우선순위를 정리. 블로커 해소 순으로 진행.</p>
+
+      <div class="action-table-wrap"><table class="action-table">
+        <thead>
+          <tr><th>#</th><th>작업</th><th>담당</th><th>기한</th><th>우선순위</th><th>상태</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A1</td>
+            <td><b>현장 투입 · Zone 설정</b><br><span style="font-size:12px;color:var(--ter)">로컬 MOS 연결 → CCTV 영역 직접 설정</span></td>
+            <td>김별</td>
+            <td>2026.06.29</td>
+            <td><span class="priority p-high">긴급</span></td>
+            <td><span class="status s-todo">예정</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A2</td>
+            <td><b>스마트 플러그 제품 선정</b><br><span style="font-size:12px;color:var(--ter)">인터넷 없는 현장 → 로컬 API(Shelly/Tapo) 지원 제품으로</span></td>
+            <td>전체</td>
+            <td>6월 내</td>
+            <td><span class="priority p-high">긴급</span></td>
+            <td><span class="status s-todo">미착수</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A3</td>
+            <td><b>실시간 알람 디버깅</b><br><span style="font-size:12px;color:var(--ter)">전송 경로 단계별 로그 확인 → 원인 격리</span></td>
+            <td>김별</td>
+            <td>7월 초</td>
+            <td><span class="priority p-high">높음</span></td>
+            <td><span class="status s-block">블로커</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A4</td>
+            <td><b>헬스체크 구현</b><br><span style="font-size:12px;color:var(--ter)">릴레이·엣지 서버·AP 3종 ping/heartbeat + 대시보드 연동</span></td>
+            <td>김수빈 / 김별</td>
+            <td>7월</td>
+            <td><span class="priority p-high">높음</span></td>
+            <td><span class="status s-todo">미착수</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A5</td>
+            <td><b>크레인 이동 감지 구현</b><br><span style="font-size:12px;color:var(--ter)">OpenCV 프레임 차이 + 임계값 캘리브레이션 (학습 불필요)</span></td>
+            <td>김별</td>
+            <td>7월</td>
+            <td><span class="priority p-mid">보통</span></td>
+            <td><span class="status s-todo">미착수</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A6</td>
+            <td><b>AI 모델 테스트 (잔여 5종)</b><br><span style="font-size:12px;color:var(--ter)">안전조끼·위험구역·사다리·화재·쓰러짐 현장 테스트 및 95% 검증</span></td>
+            <td>김별 / 최지한</td>
+            <td>7~8월</td>
+            <td><span class="priority p-mid">보통</span></td>
+            <td><span class="status s-wip">진행중</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--mono);font-size:12px;color:var(--ter)">A7</td>
+            <td><b>스피커 테스트 시작</b><br><span style="font-size:12px;color:var(--ter)">경보음 출력 연동 확인</span></td>
+            <td>미정</td>
+            <td>7월</td>
+            <td><span class="priority p-low">낮음</span></td>
+            <td><span class="status s-todo">미착수</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="box">
+        <b>진행 순서 권장</b> — A1(Zone 설정, 6/29) → A2(스마트 플러그 선정) → A3(알람 디버깅) 순으로 처리. A1이 블로커인 충돌감지·영역 침입 기능의 전제 조건이므로 가장 먼저 처리 필요.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if(a) a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -80% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

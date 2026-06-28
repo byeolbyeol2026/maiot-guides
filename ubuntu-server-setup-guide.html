@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[마이오티]서버 초기 설정</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  :root{
+    --accent:#000000; --ink:#000000; --sec:#555555; --ter:#7a7a7a;
+    --line:#e6e6e6; --hair:#e6e6e6; --hair-soft:#f1f1f1; --soft:#f7f7f5; --bg:#ffffff;
+    --code-bg:#1d1d1f; --code-ink:#f5f5f7;
+    --red:#d93025; --yellow:#b35a00; --green:#1a7f37; --blue:#0066cc;
+    --red-bg:#fce8e6; --yellow-bg:#fef3cd; --green-bg:#e6f4ea; --blue-bg:#e8f0fe;
+    --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.72;font-size:16px;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.014em;overflow-x:hidden}
+  p,li,td,th{overflow-wrap:break-word;word-break:keep-all}
+  .eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.16em;color:var(--ter);margin:0 0 12px}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:210px 1fr;max-width:1120px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:36px 16px;border-right:1px solid var(--hair);background:var(--bg)}
+  aside .brand{font-size:15px;font-weight:600;letter-spacing:-.3px;
+    display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  aside .brand .dot{width:11px;height:11px;border-radius:3px;
+    background:var(--accent);display:inline-block;transform:rotate(45deg)}
+  aside .sub{color:var(--ter);font-size:11.5px;margin:0 0 24px 19px}
+  nav a{display:block;color:#424245;text-decoration:none;padding:5px 10px;
+    border-radius:7px;font-size:12.5px;font-weight:400;transition:.15s;letter-spacing:-.01em}
+  nav a:hover,nav a.active{background:var(--soft);color:var(--ink);font-weight:500}
+  nav a.head{margin-top:16px;font-family:var(--mono);font-size:9.5px;font-weight:500;
+    color:var(--ter);text-transform:uppercase;letter-spacing:.12em;
+    padding-left:10px;pointer-events:none}
+  nav a .n{display:inline-block;width:18px;color:var(--ter);
+    font-weight:500;font-variant-numeric:tabular-nums}
+  main{padding:72px 64px 140px;min-width:0;max-width:900px;overflow-x:hidden}
+
+  /* Mobile */
+  @media(max-width:768px){
+    .layout{grid-template-columns:1fr}
+    aside{display:none}
+    main{padding:40px 20px 80px}
+    .hero h1{font-size:30px;white-space:normal;letter-spacing:-1px}
+    section>h2{font-size:24px}
+    .img-wrap img{max-width:100%}
+    table{font-size:13px}
+    td,th{padding:8px 10px}
+    pre{font-size:12px;padding:14px 16px}
+    .meta-cards{gap:6px}
+    .spec-img{max-width:100%}
+  }
+
+  /* Hero */
+  .hero{margin-bottom:60px}
+  .hero h1{font-size:48px;font-weight:560;letter-spacing:-2px;margin:0 0 16px;line-height:1.06;white-space:nowrap}
+  @media(max-width:700px){.hero h1{font-size:32px;white-space:normal}}
+  .hero p.desc{color:var(--sec);font-size:18px;margin:0;max-width:min(680px,100%);line-height:1.55}
+  .meta-cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .meta-cards .mc{background:var(--soft);border-radius:12px;padding:11px 16px;font-size:13px}
+  .meta-cards .mc b{display:block;font-family:var(--mono);color:var(--ter);
+    font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+  .meta-cards .mc code{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+
+  /* Section */
+  section{margin-bottom:80px;scroll-margin-top:24px}
+  section>h2{font-size:32px;font-weight:560;letter-spacing:-1px;margin:0 0 8px;line-height:1.12}
+  section>.lead{color:var(--sec);font-size:17px;margin:0 0 28px;line-height:1.5}
+  h3{font-size:19px;font-weight:600;margin:36px 0 14px;letter-spacing:-.3px}
+  p{margin:12px 0}
+  ul,ol{padding-left:22px} li{margin:7px 0;font-size:15px}
+  code:not(pre code){background:var(--soft);color:var(--ink);
+    padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0}
+  th{background:var(--soft);color:var(--ink);padding:10px 14px;
+    text-align:left;font-weight:600;border-bottom:2px solid var(--hair)}
+  td{padding:10px 14px;border-bottom:1px solid var(--hair-soft);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+
+  /* Callout */
+  .box{border-radius:14px;padding:16px 18px;margin:18px 0;
+    font-size:15px;line-height:1.6;background:var(--soft);color:var(--ink)}
+  .box.ok{background:var(--green-bg)}
+  .box.warn{background:var(--yellow-bg)}
+  .box.info{background:var(--blue-bg)}
+  .box.danger{background:var(--red-bg)}
+  .box b{font-weight:600}
+
+  /* Code block with copy */
+  .pre-wrap{position:relative;margin:16px 0}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;
+    padding:18px 20px;font-family:var(--mono);font-size:13px;
+    overflow-x:auto;margin:0;line-height:1.6}
+  pre.result{background:#1a1a2a;color:#7a8099;font-size:12.5px}
+  .copy-btn{position:absolute;top:10px;right:10px;
+    background:rgba(255,255,255,.1);color:#aab;border:1px solid rgba(255,255,255,.15);
+    border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer;
+    font-family:var(--mono);transition:.15s}
+  .copy-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+  .copy-btn.copied{background:#1a7f37;color:#fff;border-color:#1a7f37}
+
+  /* Flow (vertical) */
+  .flow{display:flex;flex-direction:column;gap:0;margin:28px 0}
+  .flow-node{display:flex;align-items:stretch;gap:0}
+  .flow-left{display:flex;flex-direction:column;align-items:center;width:48px;flex-shrink:0}
+  .flow-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);
+    background:var(--bg);display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;z-index:1}
+  .flow-line{width:2px;background:var(--hair);flex:1;min-height:24px}
+  .flow-body{flex:1;padding:0 0 32px 18px;scroll-margin-top:24px}
+  .flow-title{font-size:15px;font-weight:600;margin:4px 0 4px;letter-spacing:-.2px}
+  .flow-sub{font-size:13px;color:var(--ter);font-family:var(--mono);margin:0 0 10px}
+  .flow-body p{margin:6px 0;font-size:14.5px;color:var(--sec)}
+
+  /* Step (numbered, for kernel section) */
+  .steps{display:flex;flex-direction:column;gap:24px;margin:24px 0}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step-num{background:var(--ink);color:#fff;width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+  .step-body{flex:1}
+  .step-body p{margin:6px 0;font-size:14.5px}
+
+  /* Image */
+  .img-wrap{margin:18px 0;text-align:center}
+  .img-wrap img{max-width:560px;width:100%;border-radius:10px;
+    border:1px solid var(--hair);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .img-caption{font-size:12px;color:var(--ter);margin-top:8px;
+    font-family:var(--mono);letter-spacing:.05em}
+
+  /* Chosen badge */
+  .chosen{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);
+    color:var(--green);border-radius:8px;padding:4px 10px;font-size:13px;
+    font-weight:600;margin:6px 0 10px}
+  .chosen::before{content:"✓  "}
+
+  /* Spec layout */
+  .spec-layout{display:flex;gap:28px;align-items:stretch;margin-top:4px}
+  .spec-img-wrap{flex-shrink:0;width:220px;display:flex}
+  .spec-img{width:100%;height:100%;object-fit:contain;border-radius:12px;
+    border:1px solid var(--hair);box-shadow:0 2px 10px rgba(0,0,0,.08);display:block}
+  .spec-img-placeholder{display:none;width:100%;border-radius:12px;
+    border:1px solid var(--hair);background:var(--soft);
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;text-align:center}
+  .spec-img-placeholder span{font-size:14px;font-weight:600;line-height:1.5;color:var(--sec)}
+  .spec-img-placeholder a{font-size:12px;color:var(--blue);text-decoration:none;
+    font-family:var(--mono)}
+  .spec-layout table{flex:1;margin-top:0;align-self:flex-start}
+  @media(max-width:600px){
+    .spec-layout{flex-direction:column}
+    .spec-img-wrap{width:100%;height:200px}
+  }
+
+  /* Tag */
+  .tag{display:inline-block;background:var(--soft);border-radius:6px;
+    padding:2px 8px;font-size:12px;font-weight:600;font-family:var(--mono)}
+  .tag.green{background:var(--green-bg);color:var(--green)}
+  .tag.red{background:var(--red-bg);color:var(--red)}
+
+  *{scrollbar-width:thin;scrollbar-color:#d2d2d7 transparent}
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-thumb{background:#d2d2d7;border-radius:9999px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="brand"><span class="dot"></span>MAIoT</div>
+    <div class="sub">서버 설정 가이드</div>
+    <nav>
+      <a class="head">개요</a>
+      <a href="#spec"><span class="n">·</span>서버 사양</a>
+      <a href="#overview"><span class="n">·</span>전체 흐름</a>
+      <a class="head">OS 설치</a>
+      <a href="#s1"><span class="n">1</span>접근성</a>
+      <a href="#s2"><span class="n">2</span>키보드</a>
+      <a href="#s3"><span class="n">3</span>인터넷 연결</a>
+      <a href="#s4"><span class="n">4</span>인스톨러 업데이트</a>
+      <a href="#s5"><span class="n">5</span>설치 방식</a>
+      <a href="#s6"><span class="n">6</span>설치 유형</a>
+      <a href="#s7"><span class="n">7</span>앱 선택</a>
+      <a href="#s8"><span class="n">8</span>드라이버</a>
+      <a href="#s9"><span class="n">9</span>디스크 설정</a>
+      <a href="#s10"><span class="n">10</span>계정 생성</a>
+      <a href="#s11"><span class="n">11</span>시간대</a>
+      <a href="#s12"><span class="n">12</span>최종 확인</a>
+      <a class="head">설치 후</a>
+      <a href="#kernel"><span class="n">·</span>커널 업데이트 방지</a>
+      <a href="#nvidia"><span class="n">·</span>NVIDIA 드라이버 고정</a>
+      <a href="#unhold"><span class="n">·</span>hold 해제</a>
+      <a href="#post"><span class="n">·</span>최종 확인</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Server Setup · Ubuntu</p>
+      <h1>Ubuntu 24.04 서버 초기 설정</h1>
+      <p class="desc">Ubuntu 24.04 Desktop 설치 시 선택 항목을 단계별로 정리한 범용 가이드. 아래 서버 사양 기준으로 작성됨.</p>
+      <div class="meta-cards">
+        <div class="mc"><b>OS</b><code>Ubuntu 24.04 Desktop</code></div>
+        <div class="mc"><b>디스크</b><code>nvme0n1 (NVMe SSD)</code></div>
+      </div>
+    </div>
+
+    <!-- ── 서버 사양 ── -->
+    <section id="spec">
+      <h2>서버 사양</h2>
+      <p class="lead">이 가이드에서 설치한 서버의 하드웨어 정보.</p>
+      <div class="spec-layout">
+        <div class="spec-img-wrap">
+          <img class="spec-img" src="img/server.png" alt="Lenovo IdeaCentre 17IAS10"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="spec-img-placeholder">
+            <span>Lenovo<br>IdeaCentre<br>17IAS10</span>
+            <a href="https://item.gmarket.co.kr/Item?goodscode=4612881633" target="_blank">제품 보기 →</a>
+          </div>
+        </div>
+        <table>
+          <tr><th>항목</th><th>내용</th></tr>
+          <tr><td>모델</td><td>Lenovo IdeaCentre 17IAS10 <code>91B1000FKA</code><br><a href="https://item.gmarket.co.kr/Item?goodscode=4612881633" target="_blank" style="font-size:12px;color:var(--blue)">G마켓 제품 링크 →</a></td></tr>
+          <tr><td>용도</td><td>사무용 PC + GPU 서버 (RTX 5060)</td></tr>
+          <tr><td>CPU</td><td>Intel Core Ultra 5</td></tr>
+          <tr><td>GPU</td><td>NVIDIA GeForce RTX 5060</td></tr>
+          <tr><td>메모리</td><td>16 GB</td></tr>
+          <tr><td>스토리지</td><td>512 GB NVMe SSD</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── 전체 흐름 ── -->
+    <section id="overview">
+      <h2>전체 흐름</h2>
+      <p class="lead">설치 마법사 12단계 + 설치 후 커널·드라이버 고정.</p>
+      <table>
+        <tr><th>#</th><th>화면</th><th>선택값</th></tr>
+        <tr><td>1</td><td>Accessibility</td><td>기본값 → Next</td></tr>
+        <tr><td>2</td><td>Keyboard layout</td><td>English (US)</td></tr>
+        <tr><td>3</td><td>Internet connection</td><td>MAIoT_RNBD (Wi-Fi)</td></tr>
+        <tr><td>4</td><td>Update available</td><td>Skip</td></tr>
+        <tr><td>5</td><td>Try or install Ubuntu</td><td><strong>Install Ubuntu</strong></td></tr>
+        <tr><td>6</td><td>Type of installation</td><td><strong>Interactive installation</strong></td></tr>
+        <tr><td>7</td><td>Applications</td><td><strong>Default selection</strong></td></tr>
+        <tr><td>8</td><td>Optimise your computer</td><td>서드파티 드라이버 ✓ · 미디어 코덱 ✓</td></tr>
+        <tr><td>9</td><td>Disk setup</td><td><strong>Erase disk and install Ubuntu</strong> · nvme0n1</td></tr>
+        <tr><td>10</td><td>Create your account</td><td>maiot154</td></tr>
+        <tr><td>11</td><td>Location</td><td>Seoul · Asia/Seoul</td></tr>
+        <tr><td>12</td><td>Review your choices</td><td>Install 클릭</td></tr>
+      </table>
+    </section>
+
+    <!-- ── 단계별 상세 ── -->
+    <section id="steps">
+      <h2>단계별 상세</h2>
+      <p class="lead">각 화면에서 선택한 항목과 실제 스크린샷.</p>
+
+      <div class="flow">
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">1</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s1">
+            <div class="flow-title">Accessibility in Ubuntu</div>
+            <div class="flow-sub">접근성 설정</div>
+            <p>Seeing / Hearing / Typing / Pointing and clicking / Zoom. 별도 설정 불필요.</p>
+            <div class="chosen">기본값 유지 → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6687.JPG" alt="Accessibility 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">2</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s2">
+            <div class="flow-title">Keyboard layout</div>
+            <div class="flow-sub">키보드 레이아웃</div>
+            <p>목록에서 <code>English (US)</code> 선택.</p>
+            <div class="chosen">English (US) → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6688.JPG" alt="Keyboard layout 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">3</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s3">
+            <div class="flow-title">Internet connection</div>
+            <div class="flow-sub">인터넷 연결</div>
+            <p>유선 연결 없음. Wi-Fi 목록에서 사내 AP <code>MAIoT_RNBD</code> 선택 후 비밀번호 입력.</p>
+            <div class="chosen">MAIoT_RNBD → Connect</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6689.JPG" alt="Wi-Fi 선택 화면">
+            </div>
+            <div class="img-wrap">
+              <img src="img/IMG_6690.JPG" alt="Wi-Fi 인증 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">4</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s4">
+            <div class="flow-title">Update available</div>
+            <div class="flow-sub">인스톨러 업데이트</div>
+            <p>"An update is available for the installer" 메시지.</p>
+            <div class="box warn"><b>Skip 선택</b> — 인스톨러 업데이트 없이 현재 버전으로 진행</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6691.JPG" alt="Update available 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">5</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s5">
+            <div class="flow-title">Try or install Ubuntu</div>
+            <div class="flow-sub">설치 vs 체험</div>
+            <p>Try Ubuntu(체험, 디스크 변경 없음)와 Install Ubuntu(설치) 중 선택.</p>
+            <div class="chosen">Install Ubuntu → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6692.JPG" alt="Try or install Ubuntu 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">6</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s6">
+            <div class="flow-title">Type of installation</div>
+            <div class="flow-sub">설치 유형</div>
+            <p>Interactive(단계별 안내) vs Automated(autoinstall.yaml 자동 반복 설치용).</p>
+            <div class="chosen">Interactive installation → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6693.JPG" alt="Type of installation 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">7</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s7">
+            <div class="flow-title">Applications</div>
+            <div class="flow-sub">기본 앱 선택</div>
+            <p>Default selection(필수 앱 + 웹 브라우저)과 Extended selection(오피스·오프라인 도구 포함).</p>
+            <div class="chosen">Default selection → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6694.JPG" alt="Applications 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">8</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s8">
+            <div class="flow-title">Optimise your computer</div>
+            <div class="flow-sub">서드파티 소프트웨어</div>
+            <p>Ubuntu 기본 설치에는 독점 소프트웨어가 포함되지 않는다. 아래 두 항목 모두 체크.</p>
+            <ul>
+              <li>Install third-party software for graphics and Wi-Fi hardware <em>(NVIDIA 드라이버 포함)</em></li>
+              <li>Download and install support for additional media formats <em>(MP3·MP4·MOV 등)</em></li>
+            </ul>
+            <div class="chosen">두 항목 모두 체크 → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6695.JPG" alt="Optimise your computer 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">9</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s9">
+            <div class="flow-title">Disk setup</div>
+            <div class="flow-sub">디스크 설정</div>
+            <p>대상 디스크 <code>nvme0n1</code> 전체를 초기화하고 Ubuntu만 설치.</p>
+            <div class="box warn"><b>주의</b> — Erase disk 선택 시 기존 데이터 전체 삭제됨</div>
+            <div class="chosen">Erase disk and install Ubuntu → nvme0n1 → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6696.JPG" alt="Disk setup 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">10</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s10">
+            <div class="flow-title">Create your account</div>
+            <div class="flow-sub">계정 생성</div>
+            <table>
+              <tr><th>항목</th><th>입력값</th></tr>
+              <tr><td>Your name</td><td><code>maiot154</code></td></tr>
+              <tr><td>Your computer's name</td><td><code>maiot154</code></td></tr>
+              <tr><td>Your username</td><td><code>maiot154</code></td></tr>
+              <tr><td>Require password to log in</td><td>✓ 체크</td></tr>
+            </table>
+            <div class="img-wrap">
+              <img src="img/IMG_6697.JPG" alt="Create your account 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">11</div><div class="flow-line"></div></div>
+          <div class="flow-body" id="s11">
+            <div class="flow-title">Location</div>
+            <div class="flow-sub">시간대 설정</div>
+            <p>지도에서 한국 클릭 또는 검색창에 Seoul 입력.</p>
+            <div class="chosen">Seoul, South Korea · Asia/Seoul → Next</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6698.JPG" alt="Location 화면">
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-node">
+          <div class="flow-left"><div class="flow-circle">12</div></div>
+          <div class="flow-body" id="s12">
+            <div class="flow-title">Ready to install — Review your choices</div>
+            <div class="flow-sub">최종 확인</div>
+            <p>지금까지 선택한 모든 항목 요약. 확인 후 Install 클릭.</p>
+            <table>
+              <tr><th>항목</th><th>설정값</th></tr>
+              <tr><td>Disk setup</td><td>Erase disk and install Ubuntu · nvme0n1</td></tr>
+              <tr><td>Applications</td><td>Default selection</td></tr>
+              <tr><td>Disk encryption</td><td>없음 (None)</td></tr>
+              <tr><td>Proprietary software</td><td>Codecs &amp; drivers</td></tr>
+              <tr><td>Partitions</td><td>nvme0n1p1 → fat32 (/boot/efi) · nvme0n1p2 → ext4 (/)</td></tr>
+            </table>
+            <div class="box ok"><b>Install 클릭</b> — 설치 시작. 완료 후 재부팅.</div>
+            <div class="img-wrap">
+              <img src="img/IMG_6699.JPG" alt="Review your choices 화면">
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.flow -->
+    </section>
+
+    <!-- ── 커널 자동 업데이트 방지 ── -->
+    <section id="kernel">
+      <h2>커널 자동 업데이트 방지</h2>
+      <p class="lead">설치 직후 반드시 실행. NVIDIA 드라이버와 커널 버전 불일치 시 부팅 불가 상태가 된다.</p>
+
+      <div class="box danger"><b>위험</b> — Ubuntu는 기본적으로 커널을 자동 업데이트한다. 커널이 바뀌면 NVIDIA 드라이버를 새 커널에 맞게 재빌드해야 하는데, 이 과정이 실패하면 <strong>부팅 불가</strong>.</div>
+
+      <h3>현재 커널 버전 고정</h3>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>현재 실행 중인 커널 버전 확인</p>
+            <div class="pre-wrap">
+              <pre>uname -r</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>현재 커널 패키지 hold (업데이트 차단)</p>
+            <div class="pre-wrap">
+              <pre>sudo apt-mark hold linux-image-$(uname -r)
+sudo apt-mark hold linux-headers-$(uname -r)
+sudo apt-mark hold linux-modules-$(uname -r)</pre>
+            </div>
+            <div class="pre-wrap" style="margin-top:8px">
+              <pre class="result">linux-image-X.X.X-XX-generic set on hold.
+linux-headers-X.X.X-XX-generic set on hold.
+linux-modules-X.X.X-XX-generic set on hold.</pre>
+            </div>
+            <div class="box ok" style="margin-top:10px"><b>정상</b> — "set on hold." 메시지 출력 확인</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>메타 패키지 hold (새 커널 자동 설치 방지)</p>
+            <div class="pre-wrap">
+              <pre>sudo apt-mark hold linux-generic
+sudo apt-mark hold linux-image-generic
+sudo apt-mark hold linux-headers-generic</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p>hold 설정 확인 — 6개 패키지가 모두 표시돼야 함</p>
+            <div class="pre-wrap">
+              <pre>apt-mark showhold</pre>
+            </div>
+            <div class="pre-wrap" style="margin-top:8px">
+              <pre class="result">linux-generic
+linux-headers-X.X.X-XX-generic
+linux-headers-generic
+linux-image-X.X.X-XX-generic
+linux-image-generic
+linux-modules-X.X.X-XX-generic</pre>
+            </div>
+            <div class="box ok"><b>완료</b> — 6개 패키지 hold. 커널 자동 업데이트 차단됨.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── NVIDIA 드라이버 고정 ── -->
+    <section id="nvidia">
+      <h2>NVIDIA 드라이버 고정</h2>
+      <p class="lead">커널과 NVIDIA 드라이버는 항상 함께 고정해야 한다. 하나만 바뀌어도 불일치 발생.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>현재 드라이버 버전 확인</p>
+            <div class="pre-wrap">
+              <pre>nvidia-smi | grep "Driver Version"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>NVIDIA 드라이버 전체 hold</p>
+            <div class="pre-wrap">
+              <pre>sudo apt-mark hold nvidia-driver-*
+sudo apt-mark hold libnvidia-*</pre>
+            </div>
+            <div class="pre-wrap" style="margin-top:8px">
+              <pre class="result">nvidia-driver-XXX set on hold.
+nvidia-driver-XXX-open set on hold.
+libnvidia-cfg1-XXX set on hold.
+libnvidia-compute-XXX set on hold.
+libnvidia-gl-XXX set on hold.
+... (전체 패키지 hold 완료)</pre>
+            </div>
+            <div class="box ok"><b>완료</b> — NVIDIA 관련 전체 패키지 hold.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── hold 해제 ── -->
+    <section id="unhold">
+      <h2>hold 해제 방법</h2>
+      <p class="lead">의도적으로 커널 또는 드라이버를 업데이트해야 할 때만 사용.</p>
+      <div class="pre-wrap">
+        <pre>sudo apt-mark unhold linux-generic linux-image-generic linux-headers-generic
+sudo apt-mark unhold nvidia-driver-*</pre>
+      </div>
+      <div class="box danger"><b>주의</b> — 해제 후 업데이트 시 NVIDIA 드라이버 재설치 여부 반드시 확인. 드라이버 재빌드 실패 시 부팅 불가.</div>
+    </section>
+
+    <!-- ── 설치 후 최종 확인 ── -->
+    <section id="post">
+      <h2>최종 확인</h2>
+      <p class="lead">재부팅 후 아래 순서대로 점검.</p>
+      <table>
+        <tr><th>확인 항목</th><th>명령</th><th>상태</th></tr>
+        <tr><td>OS 버전</td><td><code>lsb_release -a</code></td><td><span class="tag green">필수</span></td></tr>
+        <tr><td>커널 버전</td><td><code>uname -r</code></td><td><span class="tag green">필수</span></td></tr>
+        <tr><td>NVIDIA 드라이버</td><td><code>nvidia-smi</code></td><td><span class="tag green">필수</span></td></tr>
+        <tr><td>커널 hold 확인</td><td><code>apt-mark showhold</code></td><td><span class="tag green">필수</span></td></tr>
+        <tr><td>네트워크 상태</td><td><code>ip a</code></td><td><span class="tag">확인</span></td></tr>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  if (history.scrollRestoration) history.scrollRestoration = 'manual';
+  window.addEventListener('load', () => requestAnimationFrame(() => window.scrollTo(0, 0)));
+
+  // Copy buttons
+  document.querySelectorAll('pre:not(.result)').forEach(pre => {
+    const wrap = pre.closest('.pre-wrap');
+    if(!wrap) return;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '복사';
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(pre.innerText.trim()).then(() => {
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+      });
+    });
+    wrap.appendChild(btn);
+  });
+
+  // Nav active highlight
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if(a) a.classList.toggle('active', e.isIntersecting);
+    });
+  }, {rootMargin:'0px 0px -60% 0px', threshold:0});
+  document.querySelectorAll('[id]').forEach(el => {
+    if(document.querySelector(`nav a[href="#${el.id}"]`)) obs.observe(el);
+  });
+</script>
+</body>
+</html>
